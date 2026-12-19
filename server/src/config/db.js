@@ -1,10 +1,13 @@
-// Workaround: on some Windows networks Node's resolver fails SRV lookups
-// (querySrv ECONNREFUSED) for mongodb+srv:// URIs. Using public DNS fixes it.
-// Not needed when MONGODB_URI is a standard mongodb:// string.
 const dns = require('node:dns');
-dns.setServers(['8.8.8.8', '1.1.1.1']);
 const mongoose = require('mongoose');
-const { mongodbUri } = require('./env');
+const { mongodbUri, dnsServers } = require('./env');
+
+// Optional override for networks where Node's resolver fails SRV lookups
+// (querySrv ECONNREFUSED) for mongodb+srv:// URIs. Leave DNS_SERVERS unset
+// to use the host's default DNS resolver.
+if (dnsServers.length > 0) {
+  dns.setServers(dnsServers);
+}
 
 mongoose.connection.on('error', (err) => {
   console.error(`MongoDB runtime error: ${err.message}`);

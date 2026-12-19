@@ -27,12 +27,18 @@ const validateEnv = () => {
   }
 };
 
+const dnsServers = (process.env.DNS_SERVERS || '')
+  .split(',')
+  .map((server) => server.trim())
+  .filter(Boolean);
+
 module.exports = {
   nodeEnv,
   isProduction,
   port: process.env.PORT || 5000,
   clientOrigin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
   mongodbUri: process.env.MONGODB_URI?.trim(),
+  dnsServers,
   jwtSecret: process.env.JWT_SECRET?.trim(),
   jwtExpiresInDays: Number(process.env.JWT_EXPIRES_IN_DAYS || 7),
   cookieSecure: isProduction,

@@ -1,8 +1,11 @@
 const dns = require('node:dns');
 const mongoose = require('mongoose');
+const { dnsServers } = require('../../src/config/env');
 
-// Same SRV workaround as src/config/db.js; remove both if you switch to a non-SRV URI.
-dns.setServers(['8.8.8.8', '1.1.1.1']);
+// Applies the same optional DNS_SERVERS override as src/config/db.js.
+if (dnsServers.length > 0) {
+  dns.setServers(dnsServers);
+}
 
 const REQUIRED_SUFFIX = '_test';
 
