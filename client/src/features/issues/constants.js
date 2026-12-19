@@ -1,0 +1,19 @@
+export const STATUSES = ['Open', 'In Progress', 'Resolved'];
+export const PRIORITIES = ['Low', 'Medium', 'High', 'Critical'];
+export const CATEGORIES = ['Bug', 'Feature Request', 'Improvement'];
+
+// `badge` = Tailwind classes for pills, `color` = hex for charts. One source, so they always match.
+export const STATUS_STYLES = {
+  Open: { badge: 'bg-blue-50 text-blue-700 ring-blue-600/20', color: '#3b82f6' },
+  'In Progress': { badge: 'bg-amber-50 text-amber-700 ring-amber-600/20', color: '#f59e0b' },
+  Resolved: { badge: 'bg-emerald-50 text-emerald-700 ring-emerald-600/20', color: '#10b981' },
+};
+
+export const PRIORITY_STYLES = {
+  Low: { badge: 'bg-slate-100 text-slate-700 ring-slate-500/20', color: '#94a3b8' },
+  Medium: { badge: 'bg-indigo-50 text-indigo-700 ring-indigo-600/20', color: '#6366f1' },
+  High: { badge: 'bg-orange-50 text-orange-700 ring-orange-600/20', color: '#f97316' },
+  Critical: { badge: 'bg-red-50 text-red-700 ring-red-600/20', color: '#ef4444' },
+};
+
+export const FALLBACK_BADGE = 'bg-slate-100 text-slate-700 ring-slate-500/20';

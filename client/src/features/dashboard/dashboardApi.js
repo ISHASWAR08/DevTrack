@@ -1,0 +1,6 @@
+import api from '../../lib/api';
+
+export async function getDashboardStats() {
+  const { data } = await api.get('/dashboard/stats');
+  return data.stats;
+}

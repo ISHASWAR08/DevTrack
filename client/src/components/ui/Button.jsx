@@ -7,23 +7,27 @@ const variants = {
 };
 
 export default function Button({
+  as: Component = 'button',
   variant = 'primary',
   loading = false,
   disabled = false,
   className = '',
   children,
-  type = 'button',
+  type,
   ...props
 }) {
+  // `type` and `disabled` only make sense on a real <button>, not on a <Link>.
+  const buttonProps =
+    Component === 'button' ? { type: type ?? 'button', disabled: disabled || loading } : {};
+
   return (
-    <button
-      type={type}
-      disabled={disabled || loading}
+    <Component
+      {...buttonProps}
       className={`inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60 ${variants[variant]} ${className}`}
       {...props}
     >
       {loading && <Spinner className="h-4 w-4" />}
       {children}
-    </button>
+    </Component>
   );
 }
