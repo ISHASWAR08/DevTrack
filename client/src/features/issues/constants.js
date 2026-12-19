@@ -17,3 +17,26 @@ export const PRIORITY_STYLES = {
 };
 
 export const FALLBACK_BADGE = 'bg-slate-100 text-slate-700 ring-slate-500/20';
+
+export const SORT_FIELD_OPTIONS = [
+  { value: 'createdAt', label: 'Created date' },
+  { value: 'updatedAt', label: 'Updated date' },
+  { value: 'priority', label: 'Priority' },
+  { value: 'title', label: 'Title' },
+];
+
+export const SORT_FIELDS = SORT_FIELD_OPTIONS.map((option) => option.value);
+
+export const SORT_ORDER_OPTIONS = [
+  { value: 'desc', label: 'Descending' },
+  { value: 'asc', label: 'Ascending' },
+];
+
+export const SORT_ORDERS = SORT_ORDER_OPTIONS.map((option) => option.value);
+
+export const DEFAULT_SORT_BY = 'createdAt';
+export const DEFAULT_ORDER = 'desc';
+export const DEFAULT_PAGE = 1;
+export const DEFAULT_LIMIT = 10;
+export const PAGE_SIZE_OPTIONS = [10, 20, 50];
+export const MAX_SEARCH_LENGTH = 100;
