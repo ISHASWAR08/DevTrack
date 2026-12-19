@@ -11,8 +11,7 @@ export function getErrorMessage(error, fallback = 'Something went wrong. Please 
   return fallback;
 }
 
-// Normalises common validation-error shapes into { fieldName: message }.
-// TODO: confirm against validate.middleware.js once verified.
+// Normalises backend validation errors ({ errors: [{ field, message }] }) into { field: message }.
 export function getFieldErrors(error) {
   const raw = error?.response?.data?.errors;
   const result = {};

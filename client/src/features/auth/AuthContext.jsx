@@ -1,8 +1,7 @@
-import { createContext, useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import * as authApi from './authApi';
+import { AuthContext } from './authContextObject';
 import { setUnauthorizedHandler } from '../../lib/api';
-
-export const AuthContext = createContext(null);
 
 // status: 'loading' (restoring session) | 'authenticated' | 'unauthenticated'
 export function AuthProvider({ children }) {

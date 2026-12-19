@@ -40,3 +40,13 @@ export const DEFAULT_PAGE = 1;
 export const DEFAULT_LIMIT = 10;
 export const PAGE_SIZE_OPTIONS = [10, 20, 50];
 export const MAX_SEARCH_LENGTH = 100;
+
+export const DEFAULT_PRIORITY = 'Medium';
+export const DEFAULT_STATUS = 'Open';
+export const TITLE_MIN_LENGTH = 3;
+export const TITLE_MAX_LENGTH = 120;
+export const DESCRIPTION_MIN_LENGTH = 1;
+export const DESCRIPTION_MAX_LENGTH = 5000;
+
+const OBJECT_ID_PATTERN = /^[a-f\d]{24}$/i;
+export const isValidObjectId = (value) => typeof value === 'string' && OBJECT_ID_PATTERN.test(value);
