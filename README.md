@@ -491,6 +491,9 @@ and outcomes are documented in:
 ### Create Issue
 ![Create Issue](docs/screenshots/create-issue.png)
 
+### Issue Details
+![Issue Details](docs/screenshots/issue-details.png)
+
 
 ## Author
 
